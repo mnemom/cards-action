@@ -15,4 +15,3 @@ Purpose: give a Mnemom agent job two inputs for signed-record demos.
 
 Each record is committed by the Record app under `.mnemom/records/`. Inspect it before
 publishing, and verify it with `@mnemom/verify` against https://api.mnemom.ai/v1/.well-known/jwks.json.
-3. **Merge then revert.** A small doc change merged after review and then reverted, to show how the two records relate.
