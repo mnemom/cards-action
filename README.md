@@ -117,6 +117,11 @@ Replacement vocabulary:
 This is enforced by a test that scans every source file under doctrine.
 Customers fork-extending this action inherit the same scanner.
 
+## Source layout
+
+- `src/paths/` — manifest path classification (`classifyManifestPath`), exported via `src/paths/index.ts`. Nested `agents/` and `protection/` paths are rejected rather than treated as a single agent id.
+- `src/detect.ts` — loads changed manifests from disk; re-exports `classifyManifestPath` for existing callers.
+
 ## Versioning
 
 Semver. `v1` is the floating major tag — `v1.0.0`, `v1.0.1`, etc. The
