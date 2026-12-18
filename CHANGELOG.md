@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Care-framing doctrine test now scans every `.ts` file in `src/` (previously a hardcoded list that skipped `src/types.ts`).
+
 ## [1.0.0] — 2026-05-21
 
 Initial release. Editorial-feedback GitHub Action for Mnemom alignment +

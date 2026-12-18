@@ -3,18 +3,11 @@ import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { scanCareFraming } from '../src/care-framing.js';
 
-const FILES_UNDER_DOCTRINE = [
-  'src/main.ts',
-  'src/render.ts',
-  'src/api-client.ts',
-  'src/compose-diff.ts',
-  'src/care-framing.ts',
-  'src/ci-config.ts',
-  'src/manifest.ts',
-  'src/detect.ts',
-  'src/simulate-cases.ts',
-  'src/github.ts',
-];
+const SRC_DIR = path.resolve(__dirname, '..', 'src');
+const FILES_UNDER_DOCTRINE = (await fs.readdir(SRC_DIR))
+  .filter((f) => f.endsWith('.ts'))
+  .map((f) => `src/${f}`)
+  .sort();
 
 describe('care-framing doctrine', () => {
   it.each(FILES_UNDER_DOCTRINE)('%s is care-framed', async (rel) => {
@@ -31,5 +24,13 @@ describe('care-framing doctrine', () => {
       );
     }
     expect(findings).toEqual([]);
+  });
+});
+
+describe('care-framing doctrine coverage', () => {
+  it('covers every source file in src/', async () => {
+    const entries = await fs.readdir(path.resolve(__dirname, '..', 'src'));
+    const all = entries.filter((f) => f.endsWith('.ts')).map((f) => `src/${f}`).sort();
+    expect([...FILES_UNDER_DOCTRINE].sort()).toEqual(all);
   });
 });

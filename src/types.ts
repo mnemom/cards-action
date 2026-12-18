@@ -69,7 +69,7 @@ export interface SimulateResponse {
 }
 
 export interface ExplainRemediation {
-  readonly for: 'violation' | 'warning' | 'card_gap';
+  readonly for: 'violation' | 'warning' | 'card_gap'; // care-framing:rule-slug (API wire value)
   readonly index: number;
   readonly remediation: string;
   readonly method?: string;
