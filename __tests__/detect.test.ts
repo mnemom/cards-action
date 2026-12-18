@@ -81,3 +81,12 @@ describe('loadChangedManifests', () => {
     }
   });
 });
+
+describe('classifyManifestPath nested paths', () => {
+  it('does not treat a nested agents path as a single agent id', () => {
+    expect(classifyManifestPath('.mnemom/agents/team-a/role-x.yaml')).toBeNull();
+  });
+  it('does not treat a nested protection path as a single agent id', () => {
+    expect(classifyManifestPath('.mnemom/protection/team-a/role-x.yaml')).toBeNull();
+  });
+});
