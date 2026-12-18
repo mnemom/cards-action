@@ -117,6 +117,18 @@ Replacement vocabulary:
 This is enforced by a test that scans every source file under doctrine.
 Customers fork-extending this action inherit the same scanner.
 
+## Testing
+
+```sh
+pnpm test        # vitest with coverage
+pnpm all         # typecheck, lint, test, build
+```
+
+The care-framing doctrine test (`__tests__/care-framing-doctrine.test.ts`)
+scans every `.ts` file in `src/` automatically, so new files are covered
+without editing a list. If a word is an API wire value, mark its line with
+`care-framing:rule-slug`.
+
 ## Versioning
 
 Semver. `v1` is the floating major tag — `v1.0.0`, `v1.0.1`, etc. The
