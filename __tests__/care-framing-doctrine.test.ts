@@ -33,3 +33,11 @@ describe('care-framing doctrine', () => {
     expect(findings).toEqual([]);
   });
 });
+
+describe('care-framing doctrine coverage', () => {
+  it('covers every source file in src/', async () => {
+    const entries = await fs.readdir(path.resolve(__dirname, '..', 'src'));
+    const all = entries.filter((f) => f.endsWith('.ts')).map((f) => `src/${f}`).sort();
+    expect([...FILES_UNDER_DOCTRINE].sort()).toEqual(all);
+  });
+});
